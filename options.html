@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steam Essentials Settings</title>
+  <link rel="icon" href="icons/icon16.png?v=1.0.0" type="image/png" sizes="16x16">
+  <link rel="icon" href="icons/icon32.png?v=1.0.0" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="options.css">
+  <link rel="stylesheet" href="themes.css">
+  <script src="settings-defaults.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="theme-style.js" defer></script>
+  <script src="options-theme.js" defer></script>
+  <script src="options.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="settings-header">
+      <img src="icons/icon128.png" width="54" height="54" alt="">
+      <div class="heading">
+        <p>Steam Essentials</p>
+        <h1 data-i18n="settingsHeading">Settings</h1>
+      </div>
+      <div class="settings-meta">
+        <p id="status" role="status"></p>
+        <p id="version"></p>
+      </div>
+    </header>
+
+    <div class="settings-layout">
+      <div class="settings-find">
+        <input id="settings-find" type="search" aria-label="Find a setting" data-i18n-aria-label="findSetting" data-i18n-placeholder="findSetting" placeholder="Find a setting">
+        <div class="settings-find-results" id="settings-find-results" hidden>
+          <p id="settings-find-status" role="status"></p>
+          <ul id="settings-find-matches" aria-label="Matching settings"></ul>
+        </div>
+      </div>
+      <nav class="settings-nav" aria-label="Settings sections">
+        <a href="#general" aria-current="page" data-i18n="navGeneral">General</a>
+        <a href="#appearance" data-i18n="navAppearance">Appearance</a>
+        <a href="#connection" data-i18n="navDeals">Prices &amp; GG.deals</a>
+        <a href="#deal-card" data-i18n="navDealCard">Deal card</a>
+        <a href="#storefront" data-i18n="navStorefront">Storefront &amp; Cart</a>
+        <a href="#store-enhancements" data-i18n="navStorePages">Store &amp; Search</a>
+        <a href="#reviews" data-i18n="navReviews">Reviews</a>
+        <a href="#library" data-i18n="navLibrary">Library &amp; Wishlist</a>
+        <a href="#helper" data-i18n="navHelper">Windows Helper</a>
+      </nav>
+    <form id="settings">
+      <!-- 1. General -->
+      <div class="settings-page" data-settings-page>
+        <section class="settings-card" id="general" aria-labelledby="general-heading">
+          <h2 id="general-heading" data-i18n="generalHeading">General</h2>
+          <p class="field-help" data-i18n="generalHelp">Choose the interface language or reset Steam Essentials back to its default configuration.</p>
+          <div class="field">
+            <div class="field-label"><label for="ui-language" data-i18n="uiLanguageLabel">Interface language</label></div>
+            <select id="ui-language">
+              <option value="auto" data-i18n="uiLanguageAuto">Automatic (Steam language)</option>
+              <option value="en">English</option>
+              <option value="ru">Русский</option>
+              <option value="uk">Українська</option>
+              <option value="pl">Polski</option>
+              <option value="de">Deutsch</option>
+              <option value="fr">Français</option>
+              <option value="es">Español</option>
+              <option value="pt">Português</option>
+              <option value="it">Italiano</option>
+              <option value="tr">Türkçe</option>
+              <option value="zh">简体中文</option>
+              <option value="ja">日本語</option>
+              <option value="ko">한국어</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="settings-card" id="reset-card" aria-labelledby="reset-heading">
+          <h2 id="reset-heading" data-i18n="resetHeading">Reset settings</h2>
+          <p class="field-help" data-i18n="resetHelp">Restores all switches, theme choices, and API keys to their initial values and clears cached prices.</p>
+          <div class="settings-reset-row">
+            <button class="secondary-button" id="reset-settings" type="button" data-i18n="resetSettingsBtn">Reset all settings</button>
+            <div class="settings-reset-confirm" id="reset-settings-confirm" hidden>
+              <span data-i18n="resetConfirmPrompt">Reset all settings to defaults?</span>
+              <button class="secondary-button" id="confirm-reset-settings" type="button" data-i18n="resetConfirmBtn">Confirm reset</button>
+              <button class="secondary-button" id="cancel-reset-settings" type="button" data-i18n="cancelBtn">Cancel</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 2. Appearance -->
+      <section class="settings-card appearance-card" id="appearance" data-settings-page hidden aria-labelledby="appearance-heading">
+        <h2 id="appearance-heading" data-i18n="appearanceHeading">Appearance</h2>
+        <div class="switch-group appearance-options">
+            <label class="checkbox"><span data-i18n="useThemeAnimations">Use theme animations</span><input type="checkbox" role="switch" id="theme-animations" checked></label>
+            <p class="field-help" data-i18n="themeScopeNote">Themes apply only to Steam Essentials panels, popups, and controls — original Steam stays untouched.</p>
+        </div>
+        <fieldset class="theme-picker" id="theme-picker" aria-label="Steam theme"></fieldset>
+        <div class="custom-style" id="custom-styles" hidden>
+            <h3 class="custom-style-heading" data-i18n="customStylesSummary">Custom styles</h3>
+            <div class="custom-style-tools">
+              <label><span data-i18n="savedPreset">Saved preset</span> <select id="custom-style-preset"></select></label>
+              <button class="secondary-button" id="custom-style-duplicate" type="button" data-i18n="duplicateBtn">Duplicate</button>
+              <button class="secondary-button" id="custom-style-remove" type="button" data-i18n="deleteBtn">Delete</button>
+            </div>
+            <div class="custom-style-tools custom-style-new">
+              <label><span data-i18n="startFrom">Start from</span> <select id="custom-style-template"></select></label>
+              <button class="secondary-button" id="custom-style-add" type="button" data-i18n="newStyleBtn">New style</button>
+            </div>
+            <div class="custom-style-delete" id="custom-style-delete" hidden>
+              <span data-i18n="deletePresetPrompt">Delete this saved preset?</span>
+              <button class="secondary-button" id="custom-style-confirm-delete" type="button" data-i18n="deletePresetConfirm">Delete preset</button>
+              <button class="secondary-button" id="custom-style-cancel-delete" type="button" data-i18n="cancelBtn">Cancel</button>
+            </div>
+            <fieldset id="custom-style-fields" aria-label="Custom style editor">
+              <label class="custom-style-name"><span data-i18n="styleNameLabel">Name</span> <input type="text" id="custom-style-name" maxlength="45" data-i18n-placeholder="styleNamePlaceholder" placeholder="Untitled style"></label>
+              <div class="appearance-segments" id="custom-style-section" role="group" aria-label="Style controls">
+                <button type="button" data-style-panel="palette" aria-pressed="true" data-i18n="colorsTab">Colors</button>
+                <button type="button" data-style-panel="effects" aria-pressed="false" data-i18n="effectsTab">Effects &amp; style</button>
+              </div>
+              <div class="custom-style-palette" data-style-panel-content="palette"></div>
+              <div class="custom-style-effects" data-style-panel-content="effects" hidden></div>
+              <p class="theme-contrast" id="theme-contrast"></p>
+            </fieldset>
+            <div class="custom-style-actions">
+              <button class="secondary-button theme-primary-button" id="custom-style-save" type="button" data-i18n="saveApplyBtn">Save &amp; apply</button>
+              <button class="secondary-button" id="custom-style-revert" type="button" data-i18n="revertEditsBtn">Revert edits</button>
+              <button class="secondary-button" id="custom-style-import" type="button" data-i18n="importBtn">Import</button>
+              <button class="secondary-button" id="custom-style-export" type="button" data-i18n="exportBtn">Export</button>
+              <input type="file" id="custom-style-file" accept=".json,application/json" hidden>
+            </div>
+            <p class="field-help custom-style-status" id="custom-style-status" role="status"></p>
+        </div>
+      </section>
+
+      <!-- 3. Prices & GG.deals -->
+      <div class="settings-page deals-page" data-settings-page hidden>
+        <section class="settings-card connection-card" id="connection" aria-labelledby="connection-heading">
+          <h2 id="connection-heading" data-i18n="priceSourcesHeading">GG.deals connection</h2>
+          <p class="field-help" data-i18n="priceSourcesHelp">Connect your free personal GG.deals API key and select your currency region for price lookups.</p>
+          <div class="connection">
+            <div class="field">
+              <div class="field-label">
+                <label for="api-key" data-i18n="ggApiKeyLabel">GG.deals API key</label>
+                <a id="key-help" href="https://gg.deals/api/" rel="noopener noreferrer" target="_blank" data-i18n="getFreeApiKey">Get a free API key</a>
+              </div>
+              <div class="key-field">
+                <input id="api-key" type="password" maxlength="256" autocomplete="off" spellcheck="false"
+                       aria-describedby="key-help" data-i18n-placeholder="apiKeyPlaceholder" placeholder="Enter your personal key">
+                <button id="toggle-key" class="key-toggle" type="button" aria-controls="api-key" aria-label="Show API key" title="Show API key" aria-pressed="false">
+                  <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
+                    <circle cx="12" cy="12" r="2.5" />
+                    <path class="key-toggle-slash" d="m4 4 16 16" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">
+                <label for="region" data-i18n="priceRegionLabel">Price region</label>
+              </div>
+              <select id="region">
+                <option value="auto" data-i18n="regionAutoOption">Automatic (Steam region)</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-card comparison-card" id="prices" aria-labelledby="comparison-heading">
+          <h2 id="comparison-heading" data-i18n="priceComparisonHeading">Price comparison &amp; Steam display</h2>
+          <div class="switch-group">
+            <label class="checkbox"><span data-i18n="includeKeyshops">Include current keyshop prices</span><input type="checkbox" role="switch" id="show-keyshops" checked></label>
+            <label class="checkbox"><span data-i18n="showHigherKeyshop">Show a keyshop offer when Steam is cheaper</span><input type="checkbox" role="switch" id="show-higher-keyshop" checked></label>
+            <label class="checkbox"><span data-i18n="showRegionalPrices">Show Steam regional prices (41 regions, no API key needed)</span><input type="checkbox" role="switch" id="show-regional-prices" checked></label>
+            <label class="checkbox"><span data-i18n="showDiscountPercent">Show discount percentage instead of Steam’s green tag icon</span><input type="checkbox" role="switch" id="show-discount-percent" checked></label>
+          </div>
+        </section>
+
+        <section class="settings-card history-card" id="history" aria-labelledby="history-heading">
+          <h2 id="history-heading" data-i18n="historicalLowsHeading">Historical lows</h2>
+          <p class="field-help" data-i18n="historicalLowsHelp">Show the lowest recorded price below the deal card on game pages.</p>
+          <div class="switch-group">
+            <label class="checkbox"><span data-i18n="officialStores">Official stores</span><input type="checkbox" role="switch" id="retail-history"></label>
+            <label class="checkbox"><span data-i18n="keyshops">Keyshops</span><input type="checkbox" role="switch" id="keyshop-history"></label>
+          </div>
+        </section>
+      </div>
+
+      <!-- 4. Deal card -->
+      <section class="settings-card display-card" id="deal-card" data-settings-page hidden aria-labelledby="card-heading">
+        <h2 id="card-heading" data-i18n="dealCardHeading">Deal card</h2>
+        <p class="field-help" data-i18n="dealCardHelp">Customize what appears inside the price comparison card on game, package, and bundle pages.</p>
+        <div class="switch-group">
+          <label class="checkbox"><span data-i18n="showDealCard">Show deal card on game, package, and bundle pages</span><input type="checkbox" role="switch" id="show-deal-card" checked></label>
+          <label class="checkbox"><span data-i18n="showRating">Show GG.deals community rating</span><input type="checkbox" role="switch" id="show-rating" checked></label>
+          <label class="checkbox"><span data-i18n="showCopyDeal">Show Copy deal button</span><input type="checkbox" role="switch" id="show-copy-deal" checked></label>
+          <label class="checkbox"><span data-i18n="showTopOffers">Show top offers list (up to 20 stores)</span><input type="checkbox" role="switch" id="show-top-offers"></label>
+          <label class="checkbox"><span data-i18n="showMorePromoCodes">Show more promo codes for the featured store</span><input type="checkbox" role="switch" id="show-seller-promo-codes"></label>
+          <label class="checkbox"><span data-i18n="showCheckoutBreakdown">Show checkout price &amp; fee breakdown</span><input type="checkbox" role="switch" id="show-checkout-breakdown"></label>
+        </div>
+      </section>
+
+      <!-- 5. Storefront & Cart -->
+      <div class="settings-page" data-settings-page hidden>
+        <section class="settings-card" id="storefront" aria-labelledby="storefront-heading">
+          <h2 id="storefront-heading" data-i18n="storefrontHeading">Storefront key prices</h2>
+          <p class="field-help" data-i18n="storefrontHelp">Choose where to display key &amp; gift prices next to Steam prices while browsing.</p>
+          <div class="switch-group">
+            <label class="checkbox"><span data-i18n="showHomeKeyPrices">Show key prices on the Steam Store home page</span><input type="checkbox" role="switch" id="show-home-key-prices" checked></label>
+            <label class="checkbox"><span data-i18n="showSearchKeyPrices">Show key prices in search results</span><input type="checkbox" role="switch" id="show-search-key-prices" checked></label>
+            <label class="checkbox"><span data-i18n="showCreatorKeyPrices">Show key prices on publisher, developer, franchise, and curator pages</span><input type="checkbox" role="switch" id="show-creator-key-prices" checked></label>
+          </div>
+        </section>
+
+        <section class="settings-card" id="cart-settings" aria-labelledby="cart-heading">
+          <h2 id="cart-heading" data-i18n="cartHeading">Shopping cart</h2>
+          <div class="switch-group">
+            <label class="checkbox"><span data-i18n="showCartKeyPrices">Show key prices and estimated key total in the cart</span><input type="checkbox" role="switch" id="show-cart-key-prices" checked></label>
+          </div>
+        </section>
+      </div>
+
+      <!-- 6. Store & Search -->
+      <div class="settings-page" data-settings-page hidden>
+        <section class="settings-card" id="store-enhancements" aria-labelledby="store-enhancements-heading">
+          <h2 id="store-enhancements-heading" data-i18n="storeEnhancementsHeading">Game page enhancements</h2>
+          <p class="field-help" data-i18n="storeEnhancementsHelp">Extra information and conveniences on Steam store product pages.</p>
+          <div class="switch-group">
+            <label class="checkbox"><span data-i18n="showPlayerCount">Show live player count next to the game title</span><input type="checkbox" role="switch" id="show-player-count" checked></label>
+            <label class="checkbox"><span data-i18n="showDrmWarnings">Show prominent DRM and 3rd-party launcher warnings</span><input type="checkbox" role="switch" id="show-drm-warnings" checked></label>
+            <label class="checkbox"><span data-i18n="autoSkipAgeGate">Automatically skip Steam age verification</span><input type="checkbox" role="switch" id="auto-skip-age-gate" checked></label>
+          </div>
+        </section>
+
+        <section class="settings-card" id="search" aria-labelledby="search-heading">
+          <h2 id="search-heading" data-i18n="storeSearchHeading">Store search filters</h2>
+          <p class="field-help" data-i18n="storeSearchHelp">Extra filters and ratings in Steam Store search.</p>
+          <div class="switch-group">
+            <label class="checkbox"><span data-i18n="twoHandlesPrice">Use two-handle slider for Narrow by Price</span><input type="checkbox" role="switch" id="search-price-range" checked></label>
+            <label class="checkbox"><span data-i18n="showReleaseReviewFilters">Show Release &amp; reviews filters</span><input type="checkbox" role="switch" id="release-review-filters" checked></label>
+            <label class="checkbox"><span data-i18n="showSearchReviewPercent">Show positive review percentage next to review icons</span><input type="checkbox" role="switch" id="show-search-review-percent" checked></label>
+          </div>
+        </section>
+      </div>
+
+      <!-- 7. Reviews -->
+      <section class="settings-card reviews-card" id="reviews" data-settings-page hidden aria-labelledby="reviews-heading">
+        <h2 id="reviews-heading" data-i18n="reviewExplorerHeading">Review Explorer &amp; summaries</h2>
+        <div class="switch-group">
+          <label class="checkbox"><span data-i18n="showReviewExplorer">Show Review Explorer on game pages and in wishlist previews</span><input type="checkbox" role="switch" id="show-review-explorer" checked></label>
+          <label class="checkbox"><span data-i18n="showReviewAuthorInfo">Show playtime details under Steam review authors</span><input type="checkbox" role="switch" id="show-review-author-info" checked></label>
+          <label class="checkbox"><span data-i18n="enableReviewAi">Enable review summaries</span><input type="checkbox" role="switch" id="enable-review-ai" checked></label>
+          <label class="checkbox"><span data-i18n="autoReviewSummary">Generate automatically when opening Reviews or Overview</span><input type="checkbox" role="switch" id="auto-review-summary" checked></label>
+        </div>
+        <div class="field">
+          <div class="field-label"><label for="review-provider" data-i18n="summaryProviderLabel">Summary provider</label></div>
+          <select id="review-provider" aria-describedby="review-provider-help">
+            <option value="local" data-i18n="localSummaryOption">Local summary (free, no key)</option>
+            <option value="puter">Puter</option>
+          </select>
+        </div>
+        <p class="field-help" id="review-provider-help"></p>
+        <div id="review-puter-settings" hidden>
+          <div class="field">
+            <div class="field-label">
+              <label for="review-token" data-i18n="puterTokenLabel">Puter API token</label>
+              <a href="https://puter.com/dashboard#account" target="_blank" rel="noopener noreferrer" data-i18n="getApiToken">Get an API token</a>
+            </div>
+            <div class="key-field">
+              <input id="review-token" type="password" maxlength="2048" spellcheck="false" autocomplete="off" data-i18n-placeholder="tokenPlaceholder" placeholder="Enter your personal token">
+              <button class="key-toggle" type="button" aria-controls="review-token" aria-label="Show Puter token" title="Show Puter token" aria-pressed="false">
+                <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
+                  <circle cx="12" cy="12" r="2.5" />
+                  <path class="key-toggle-slash" d="m4 4 16 16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="review-backup-tokens" id="review-backup-tokens"></div>
+          <div class="integration-check">
+            <button class="secondary-button" type="button" id="add-review-token" data-i18n="addBackupToken">Add backup token</button>
+          </div>
+          <div class="field">
+            <div class="field-label"><label for="review-model" data-i18n="freeModelLabel">Free model</label></div>
+            <select id="review-model" aria-describedby="review-model-legend"></select>
+          </div>
+          <p class="field-help" id="review-model-legend" data-i18n="modelLegend">⚡ Estimated token use · 🧠 Estimated summary quality. More symbols mean a higher rating.</p>
+        </div>
+        <div id="review-cloud-settings"></div>
+        <template id="review-cloud-fields">
+          <div hidden>
+            <div class="field">
+              <div class="field-label"><label>API key</label><a target="_blank" rel="noopener noreferrer" data-i18n="getApiKeyLink">Get an API key</a></div>
+              <div class="key-field"><input type="password" maxlength="2048" spellcheck="false" autocomplete="off"></div>
+            </div>
+            <div class="review-backup-tokens"></div>
+            <div class="integration-check">
+              <button class="secondary-button" type="button" data-i18n="addBackupKey">Add backup key</button>
+            </div>
+            <div class="field">
+              <div class="field-label"><label data-i18n="modelIdLabel">Model ID</label></div>
+              <input type="text" maxlength="160" spellcheck="false" autocomplete="off">
+            </div>
+          </div>
+        </template>
+        <div class="field">
+          <div class="field-label"><label for="review-language" data-i18n="summaryLanguageLabel">Summary language</label></div>
+          <select id="review-language">
+            <option value="english">English</option>
+            <option value="russian">Русский</option>
+            <option value="ukrainian">Українська</option>
+            <option value="polish">Polski</option>
+            <option value="german">Deutsch</option>
+            <option value="french">Français</option>
+            <option value="spanish">Español</option>
+            <option value="portuguese">Português</option>
+            <option value="italian">Italiano</option>
+            <option value="turkish">Türkçe</option>
+            <option value="chinese">简体中文</option>
+            <option value="japanese">日本語</option>
+            <option value="korean">한국어</option>
+          </select>
+        </div>
+        <div class="integration-check">
+          <button class="secondary-button" id="check-review-ai" type="button" data-i18n="testSummaryBtn">Test summary</button>
+          <button class="secondary-button" id="check-review-models" type="button" hidden data-i18n="testAllModelsBtn">Test all free models</button>
+          <p id="review-ai-status" role="status"></p>
+        </div>
+        <ul class="model-test-results" id="model-test-results" hidden></ul>
+      </section>
+
+      <!-- 8. Library & Wishlist -->
+      <div class="settings-page" data-settings-page hidden>
+        <section class="settings-card library-card" id="library" aria-labelledby="library-heading">
+          <h2 id="library-heading" data-i18n="libraryHeading">Steam desktop library</h2>
+          <p class="field-help" data-i18n="libraryHelp">Features for the desktop Steam client library (via Extendium).</p>
+          <div class="switch-group">
+            <label class="checkbox"><span data-i18n="showLibraryRoulette">Show Game roulette button in the library</span><input type="checkbox" role="switch" id="show-library-roulette" checked></label>
+            <label class="checkbox"><span data-i18n="showUpdateSizes">Show update download size next to Update</span><input type="checkbox" role="switch" id="show-update-sizes" checked></label>
+          </div>
+        </section>
+
+        <section class="settings-card" id="wishlist-settings" aria-labelledby="wishlist-heading">
+          <h2 id="wishlist-heading" data-i18n="wishlistHeading">Wishlist</h2>
+          <p class="field-help" data-i18n="wishlistHelp">Preview cards, price comparisons, and roulette on Steam wishlist pages.</p>
+          <div class="switch-group">
+            <label class="checkbox"><span data-i18n="enableWishlistPreview">Show Preview button on wishlist cards</span><input type="checkbox" role="switch" id="show-wishlist-previews" checked></label>
+            <label class="checkbox"><span data-i18n="autoplayWishlistTrailers">Automatically play trailers in wishlist previews</span><input type="checkbox" role="switch" id="wishlist-trailer-autoplay" checked></label>
+            <label class="checkbox"><span data-i18n="showWishlistKeyPrices">Show price comparisons in the wishlist and its previews</span><input type="checkbox" role="switch" id="show-wishlist-key-prices" checked></label>
+            <label class="checkbox"><span data-i18n="showWishlistSortBar">Show price sorting bar in the wishlist</span><input type="checkbox" role="switch" id="show-wishlist-sort-bar" checked></label>
+            <label class="checkbox"><span data-i18n="showWishlistRoulette">Show Wishlist roulette button</span><input type="checkbox" role="switch" id="show-wishlist-roulette" checked></label>
+          </div>
+        </section>
+
+        <section class="settings-card" id="roulette-settings" aria-labelledby="roulette-heading">
+          <h2 id="roulette-heading" data-i18n="rouletteHeading">Roulette options</h2>
+          <div class="switch-group">
+            <label class="checkbox"><span data-i18n="playRouletteSounds">Play roulette click sounds</span><input type="checkbox" role="switch" id="roulette-sound" checked></label>
+          </div>
+          <div class="field">
+            <div class="field-label"><label for="roulette-speed" data-i18n="rouletteSpeedLabel">Roulette spin speed</label></div>
+            <select id="roulette-speed">
+              <option value="super-fast" data-i18n="speedSuperFast">Super fast</option>
+              <option value="fast" data-i18n="speedFast">Fast</option>
+              <option value="normal" selected data-i18n="speedNormal">Normal</option>
+              <option value="slow" data-i18n="speedSlow">Slow</option>
+            </select>
+          </div>
+        </section>
+      </div>
+
+      <!-- 9. Windows Helper -->
+      <section class="settings-card window-helper-card" id="helper" data-settings-page hidden aria-labelledby="window-helper-heading">
+        <h2 id="window-helper-heading" data-i18n="windowsHelperHeading">Steam Essentials Windows Helper</h2>
+        <p class="field-help" data-i18n="windowsHelperHelp">Required companion app for Steam. Loads GG.deals offer details in the background on a separate Windows desktop using Chrome. Run the helper and paste its pairing code below.</p>
+        <div class="field">
+          <div class="field-label"><label for="window-helper-code" data-i18n="pairingCodeLabel">Pairing code</label></div>
+          <div class="key-field">
+            <input id="window-helper-code" type="password" maxlength="32" pattern="[A-Fa-f0-9]{32}"
+                   autocomplete="off" spellcheck="false" data-i18n-placeholder="pairingCodePlaceholder" placeholder="Paste the 32-character code from the Windows helper">
+            <button class="key-toggle" type="button" aria-controls="window-helper-code" aria-label="Show pairing code"
+                    title="Show pairing code" aria-pressed="false">
+              <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
+                <circle cx="12" cy="12" r="2.5" />
+                <path class="key-toggle-slash" d="m4 4 16 16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </form>
+    </div>
+  </main>
+</body>
+</html>

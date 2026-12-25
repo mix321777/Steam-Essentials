@@ -1,0 +1,115 @@
+{
+  "manifest_version": 3,
+  "name": "Steam Essentials",
+  "version": "1.0.0",
+  "description": "Compare prices, explore Steam reviews, filter games and enhance your Steam library.",
+  "permissions": ["storage"],
+  "icons": {"16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png"},
+  "host_permissions": ["https://api.gg.deals/*", "https://gg.deals/*", "http://127.0.0.1:47183/*", "https://api.steampowered.com/*", "https://api.frankfurter.dev/*", "https://store.steampowered.com/*", "https://api.puter.com/*",
+    "https://openrouter.ai/*", "https://generativelanguage.googleapis.com/*", "https://api.groq.com/*",
+    "https://anymodel.org/*", "https://api.deepseek.com/*", "https://api.mistral.ai/*", "https://api.cerebras.ai/*"],
+  "web_accessible_resources": [
+    {"resources": ["steam-flags/*.png"], "matches": ["https://store.steampowered.com/*"]},
+    {"resources": ["themes.css"], "matches": ["https://steamloopback.host/*"]}
+  ],
+  "background": {"service_worker": "background.js"},
+  "options_page": "options.html",
+  "action": {"default_title": "Steam Essentials Settings", "default_popup": "options.html",
+    "default_icon": {"16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png"}},
+  "content_scripts": [{
+    "matches": ["https://steamloopback.host/*", "https://store.steampowered.com/*"],
+    "js": ["i18n.js", "theme-style.js", "theme-client.js"],
+    "css": ["themes.css"],
+    "all_frames": true,
+    "run_at": "document_end"
+  }, {
+    "matches": ["https://store.steampowered.com/*"],
+    "js": ["steam-discount-display.js", "steam-app-extras.js"],
+    "css": ["steam-discount-display.css", "steam-app-extras.css"],
+    "all_frames": true,
+    "run_at": "document_end"
+  }, {
+    "matches": ["https://steamloopback.host/*"],
+    "js": ["theme-style.js", "theme-client-windows.js"],
+    "world": "MAIN",
+    "run_at": "document_idle"
+  }, {
+    "matches": ["https://steamloopback.host/index.html*", "https://steamloopback.host/routes", "https://steamloopback.host/routes/*"],
+    "js": ["library-insights.js"],
+    "world": "MAIN",
+    "run_at": "document_idle"
+  }, {
+    "matches": ["https://steamloopback.host/", "https://steamloopback.host/?*", "https://steamloopback.host/index.html*", "https://steamloopback.host/routes", "https://steamloopback.host/routes/*", "https://steamloopback.host/library", "https://steamloopback.host/library/*"],
+    "js": ["library-roulette.js"],
+    "world": "MAIN",
+    "run_at": "document_idle"
+  }, {
+    "matches": ["https://steamloopback.host/", "https://steamloopback.host/?*", "https://steamloopback.host/index.html*", "https://steamloopback.host/routes", "https://steamloopback.host/routes/*", "https://steamloopback.host/library", "https://steamloopback.host/library/*"],
+    "js": ["library-roulette-settings.js"],
+    "run_at": "document_idle"
+  }, {
+    "matches": ["https://store.steampowered.com/search*"],
+    "js": ["search-steam.js"],
+    "world": "MAIN",
+    "all_frames": true,
+    "run_at": "document_start"
+  }, {
+    "matches": ["https://store.steampowered.com/search*"],
+    "js": ["search-release-catalog.js", "search-price-range.js", "search-discovery.js", "merchant.js", "storefront-prices.js"],
+    "css": ["search-price-range.css", "discovery.css", "storefront-prices.css"],
+    "all_frames": true,
+    "run_at": "document_idle"
+  }, {
+    "matches": ["https://store.steampowered.com/wishlist/*"],
+    "js": ["vendor/hls.min.js", "library-roulette.js", "library-roulette-settings.js"],
+    "all_frames": true,
+    "run_at": "document_idle"
+  }, {
+    "matches": ["https://store.steampowered.com/cart", "https://store.steampowered.com/cart/*"],
+    "js": ["cart-steam.js"],
+    "world": "MAIN",
+    "all_frames": true,
+    "run_at": "document_idle"
+  }, {
+    "matches": ["https://store.steampowered.com/wishlist/*"],
+    "js": ["wishlist-steam.js"],
+    "world": "MAIN",
+    "all_frames": true,
+    "run_at": "document_idle"
+  }, {
+    "matches": [
+      "https://store.steampowered.com/app/*",
+      "https://store.steampowered.com/sub/*",
+      "https://store.steampowered.com/bundle/*",
+      "https://store.steampowered.com/wishlist/*",
+      "https://store.steampowered.com/cart",
+      "https://store.steampowered.com/cart/*"
+    ],
+    "js": ["merchant.js", "steam-markets.js", "steam-regional-panel.js", "review-explorer.js", "review-author.js", "wishlist-preview.js", "content.js"],
+    "css": ["panel.css", "steam-regional.css", "discovery.css", "wishlist-preview.css", "scrollbars.css"],
+    "all_frames": true,
+    "run_at": "document_idle"
+  }, {
+    "matches": [
+      "https://store.steampowered.com/publisher/*",
+      "https://store.steampowered.com/developer/*",
+      "https://store.steampowered.com/curator/*",
+      "https://store.steampowered.com/franchise/*",
+      "https://store.steampowered.com/",
+      "https://store.steampowered.com/?*",
+      "https://store.steampowered.com/featured*"
+    ],
+    "js": ["merchant.js", "storefront-prices.js"],
+    "css": ["storefront-prices.css"],
+    "all_frames": true,
+    "run_at": "document_idle"
+  }, {
+    "matches": [
+      "https://gg.deals/game/*", "https://gg.deals/pack/*", "https://gg.deals/dlc/*",
+      "https://gg.deals/*/game/*", "https://gg.deals/*/pack/*", "https://gg.deals/*/dlc/*"
+    ],
+    "js": ["merchant.js", "gg-page.js"],
+    "all_frames": true,
+    "run_at": "document_idle"
+  }]
+}

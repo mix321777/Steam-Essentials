@@ -1,0 +1,22 @@
+:root[data-sdp-discount-percent="on"] ._5obTMJByPr0-:has(> ._6QzykeEsckc- [class~="-HQzBzl6lqI-"]) > .uIGyst1O6lA-:has(> .TM-A57RBJnw-),
+.rsMD9WnTopA-.OaA5Hz-VGBw-[data-sdp-discount-percent] > svg,
+.sdp-discount-icon[data-sdp-discount-percent] > :is(img, svg) {
+  display: none !important;
+}
+
+.rsMD9WnTopA-.OaA5Hz-VGBw-[data-sdp-discount-percent] {
+  width: auto;
+  padding-inline: 8px;
+}
+
+.rsMD9WnTopA-.OaA5Hz-VGBw-[data-sdp-discount-percent]::after {
+  content: attr(data-sdp-discount-percent);
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sdp-discount-icon[data-sdp-discount-percent]::after {
+  content: attr(data-sdp-discount-percent);
+  white-space: nowrap;
+}

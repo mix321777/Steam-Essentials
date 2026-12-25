@@ -1,0 +1,145 @@
+#price_range[hidden], #price_range_display[hidden], .search_result_row.sdp-search-demo-hidden,
+.sdp-search-range-status[hidden], .search_result_row.sdp-search-outside-range {
+  display: none !important;
+}
+.sdp-search-hide-demos {
+  position: relative;
+  display: block;
+  padding-block-end: 2px;
+  padding-inline: 8px;
+  color: #9fbbcb;
+  font-size: 13px;
+  line-height: 28px;
+  cursor: pointer;
+}
+.sdp-search-hide-demos:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.sdp-search-hide-demos:has(input:checked) {
+  background: linear-gradient(135deg, #67c1f5 0%, #417a9b 100%);
+  color: #fff;
+}
+.sdp-search-hide-demos:has(input:focus-visible) { outline: 2px solid #7dbaf0; outline-offset: -2px; }
+.sdp-search-hide-demos input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+}
+.sdp-search-hide-demos .tab_filter_label_container {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  column-gap: .3em;
+}
+.sdp-search-hide-demos .tab_filter_control_checkbox {
+  inline-size: 16px;
+  block-size: 16px;
+  margin-inline-end: 8px;
+  background: url('https://store.fastly.steamstatic.com/public/images/v6/store_checkbox_blue.png') no-repeat center top;
+}
+.sdp-search-hide-demos .tab_filter_control_label { line-height: 18px; }
+.sdp-search-hide-demos input:checked + .tab_filter_label_container .tab_filter_control_checkbox {
+  background-position: center bottom;
+}
+@media (forced-colors: active) {
+  .sdp-search-hide-demos input {
+    position: static;
+    inline-size: 16px;
+    block-size: 16px;
+    margin-inline-end: 12px;
+    clip-path: none;
+    vertical-align: text-bottom;
+  }
+  .sdp-search-hide-demos .tab_filter_label_container { display: inline; }
+  .sdp-search-hide-demos .tab_filter_control_checkbox { display: none; }
+}
+.sdp-search-demo-status { display: block; margin: 1px 0 5px 36px; font-size: 11px; }
+.sdp-search-demo-status[hidden] { display: none; }
+.sdp-search-range {
+  box-sizing: border-box;
+  display: block;
+  flex: 0 0 100%;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0 12px 7px;
+  color: inherit;
+}
+.sdp-search-rail {
+  position: relative;
+  inline-size: 100%;
+  height: 28px;
+  cursor: pointer;
+  direction: ltr;
+}
+.sdp-search-rail::before {
+  position: absolute;
+  inset: 50% 8px auto;
+  height: 4px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: linear-gradient(to right,
+    #6a747e 0 var(--sdp-range-low), #9bc8ed var(--sdp-range-low) var(--sdp-range-high),
+    #6a747e var(--sdp-range-high) 100%);
+  content: '';
+  pointer-events: none;
+}
+.sdp-search-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+}
+.sdp-search-thumb::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px #000a;
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+.sdp-search-thumb:focus-visible { outline: none; }
+.sdp-search-thumb:focus-visible::-webkit-slider-thumb { outline: 2px solid #7dbaf0; outline-offset: 2px; }
+.sdp-range-meets .sdp-search-thumb:first-child::-webkit-slider-thumb { transform: translateX(-6px); }
+.sdp-range-meets .sdp-search-thumb:last-child::-webkit-slider-thumb { transform: translateX(6px); }
+.sdp-search-range-label { min-height: 1.4em; text-align: center; color: inherit; }
+.sdp-search-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 0 0;
+  font-size: 12px;
+}
+.sdp-search-step select,
+.sdp-search-discovery :is(select, input[type="number"]) {
+  box-sizing: border-box;
+  min-height: 26px;
+  padding: 4px 6px;
+  min-width: 0;
+  border: 1px solid var(--sdp-search-field-border, #ffffff20);
+  border-radius: 2px;
+  background: var(--sdp-search-field-bg, #171a21);
+  color: #d6d7d8;
+  font: inherit;
+  color-scheme: dark;
+}
+.sdp-search-step select { min-width: 55px; }
+.sdp-search-discovery input[type="number"] { width: 100%; }
+.sdp-search-discovery input::placeholder { color: #a6aeb7; }
+.sdp-search-range-status { margin: 4px 0 0; color: #b7c7d7; text-align: center; font-size: 11px; }

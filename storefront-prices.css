@@ -1,0 +1,81 @@
+.sdp-storefront-price-mount {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.sdp-storefront-price-mount > :is(.discount_final_price, [class*="FinalPrice"], [class*="PriceFinal"]) {
+  flex-shrink: 0;
+}
+
+.search_result_row .search_price_discount_combined.sdp-storefront-price-mount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  width: auto;
+  min-width: max-content;
+}
+
+.sdp-storefront-key {
+  display: inline-block;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  margin-inline-start: 5px;
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: #111d29;
+  color: var(--sdt-positive, #a7efd0);
+  font: 600 11px/1.3 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sdp-storefront-key.sdp-storefront-key-expensive { color: var(--sdt-negative, #ff9c9c); }
+.sdp-storefront-key.sdp-storefront-key-neutral { color: var(--sdt-text, #c6d4df); }
+
+.search_result_row .search_price_discount_combined > .sdp-storefront-key {
+  flex: none;
+  margin-inline-start: 0;
+  padding: 2px 6px;
+  border-radius: min(var(--sdt-radius, 5px), 5px);
+  background: color-mix(in srgb, currentColor 9%, #111d29);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 24%, transparent);
+}
+
+.search_result_row .sdp-storefront-key:empty { display: none; }
+
+.sdp-featured-price-anchor { position: relative; }
+
+.sdp-storefront-key.sdp-featured-key {
+  position: absolute;
+  box-sizing: border-box;
+  z-index: 5;
+  inline-size: max-content;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.sdp-featured-key[data-sdp-stacked] {
+  padding: 1px 4px;
+  font-size: 10px;
+  line-height: 1.05;
+  text-align: center;
+  white-space: pre;
+}
+
+#recommended_creators_carousel > .carousel_items:has(> *) {
+  padding-block-end: 24px;
+}
+
+#recommended_creators_carousel > .carousel_items > :has(.sdp-featured-key[data-sdp-below-price]),
+#recommended_creators_carousel :has(> .sdp-featured-key[data-sdp-below-price]) {
+  overflow: visible;
+}
